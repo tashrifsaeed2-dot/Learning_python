@@ -12,4 +12,24 @@ print(f"Aft er updating the age: {profile}")
 profile["city"] = "Barishal"
 print(f"After adding a new key: {profile}")
 
-# Setdefault()
+# Setdefault(): add only if the key is missing, otherwise leave it alone
+profile.setdefault("age", 99)
+profile.setdefault("country", "BD")
+
+print(profile)
+
+inventory = {"apple": 10, "bananas": 5, "cherries": 0}
+# del remove by key, raises Keyerror if missing
+del inventory["cherries"]
+
+# pop(key default)- removes AND returns the value; safe with default
+removed_qty = inventory.pop("bananas", 0)
+print(removed_qty)
+print(inventory)
+# popitem() -REMOVES ASND INSERTS THE LAST INSERTED (KEY, VALUE) PAIR   
+last_pair = inventory.popitem()
+print(last_pair)
+
+# clear()_ empties the dictionary entirely
+inventory.clear()
+print(inventory)
